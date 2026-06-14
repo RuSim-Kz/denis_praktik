@@ -1,0 +1,415 @@
+/* Файл: css/test_connection.css */
+/* Назначение: Стили страницы тестирования подключения к БД */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --db-bg: #0c0f14;
+    --db-surface: #151a23;
+    --db-surface-2: #1c2330;
+    --db-border: #2a3344;
+    --db-border-light: #3d4a61;
+    --db-text: #e8edf5;
+    --db-text-muted: #8b9ab5;
+    --db-accent: #6ee7b7;
+    --db-accent-dim: rgba(110, 231, 183, 0.12);
+    --db-success: #34d399;
+    --db-success-bg: rgba(52, 211, 153, 0.1);
+    --db-error: #f87171;
+    --db-error-bg: rgba(248, 113, 113, 0.1);
+    --db-info: #60a5fa;
+    --db-info-bg: rgba(96, 165, 250, 0.1);
+    --db-purple: #a78bfa;
+    --db-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --db-radius: 14px;
+    --db-font: 'Manrope', sans-serif;
+    --db-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.db-test-page {
+    font-family: var(--db-font);
+    background: var(--db-bg);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(110, 231, 183, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(96, 165, 250, 0.06) 0%, transparent 50%);
+    color: var(--db-text);
+    min-height: 100vh;
+    line-height: 1.6;
+    padding: 32px 20px 48px;
+}
+
+.db-test-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.db-test-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-test-header__title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+}
+
+.db-test-header__title span {
+    color: var(--db-accent);
+}
+
+.db-test-header__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: 999px;
+    font-family: var(--db-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--db-text-muted);
+}
+
+.db-test-header__badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--db-accent);
+    box-shadow: 0 0 10px var(--db-accent);
+    animation: db-pulse 2s ease infinite;
+}
+
+@keyframes db-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+/* Алерты */
+.db-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: var(--db-radius);
+    margin-bottom: 24px;
+    border: 1px solid transparent;
+    font-weight: 500;
+}
+
+.db-alert__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.db-alert--success {
+    background: var(--db-success-bg);
+    border-color: rgba(52, 211, 153, 0.25);
+    color: var(--db-success);
+}
+
+.db-alert--success .db-alert__icon {
+    background: rgba(52, 211, 153, 0.15);
+}
+
+.db-alert--error {
+    background: var(--db-error-bg);
+    border-color: rgba(248, 113, 113, 0.25);
+    color: var(--db-error);
+}
+
+.db-alert--error .db-alert__icon {
+    background: rgba(248, 113, 113, 0.15);
+}
+
+.db-alert strong {
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 700;
+}
+
+/* Сетка карточек */
+.db-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.db-stat-card {
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: var(--db-radius);
+    padding: 20px 22px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.db-stat-card:hover {
+    border-color: var(--db-border-light);
+    transform: translateY(-2px);
+}
+
+.db-stat-card__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--db-text-muted);
+    margin-bottom: 8px;
+}
+
+.db-stat-card__value {
+    font-family: var(--db-mono);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--db-accent);
+}
+
+/* Секции */
+.db-section {
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: var(--db-radius);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: var(--db-shadow);
+}
+
+.db-section__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    background: var(--db-surface-2);
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-section__head h2,
+.db-section__head h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.db-section__head-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--db-accent-dim);
+    color: var(--db-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.db-section__body {
+    padding: 24px;
+}
+
+/* Таблица */
+.db-table-wrap {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--db-border);
+}
+
+.db-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.db-table th {
+    background: var(--db-surface-2);
+    color: var(--db-text-muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--db-border);
+    white-space: nowrap;
+}
+
+.db-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--db-border);
+    color: var(--db-text);
+    transition: background 0.15s ease;
+}
+
+.db-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.db-table tbody tr:hover td {
+    background: rgba(110, 231, 183, 0.04);
+}
+
+.db-table td:first-child {
+    font-family: var(--db-mono);
+    font-size: 0.82rem;
+    color: var(--db-purple);
+}
+
+.db-role {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: var(--db-mono);
+    background: var(--db-info-bg);
+    color: var(--db-info);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+}
+
+.db-role--admin {
+    background: rgba(167, 139, 250, 0.12);
+    color: var(--db-purple);
+    border-color: rgba(167, 139, 250, 0.25);
+}
+
+/* Способы оплаты */
+.db-payment-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.db-payment-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--db-surface-2);
+    border: 1px solid var(--db-border);
+    border-radius: 10px;
+    transition: border-color 0.2s ease;
+}
+
+.db-payment-item:hover {
+    border-color: var(--db-accent);
+}
+
+.db-payment-item__id {
+    font-family: var(--db-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--db-accent);
+    min-width: 28px;
+}
+
+.db-payment-item__name {
+    font-weight: 500;
+    color: var(--db-text);
+}
+
+/* Информация о подключении */
+.db-conn-info {
+    background: var(--db-surface);
+    border: 1px solid var(--db-border);
+    border-radius: var(--db-radius);
+    overflow: hidden;
+}
+
+.db-conn-info__head {
+    padding: 16px 24px;
+    background: var(--db-surface-2);
+    border-bottom: 1px solid var(--db-border);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--db-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.db-conn-info__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+}
+
+.db-conn-info__item {
+    padding: 18px 24px;
+    border-right: 1px solid var(--db-border);
+    border-bottom: 1px solid var(--db-border);
+}
+
+.db-conn-info__item:nth-child(4n) {
+    border-right: none;
+}
+
+.db-conn-info__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--db-text-muted);
+    margin-bottom: 6px;
+}
+
+.db-conn-info__value {
+    font-family: var(--db-mono);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--db-accent);
+    word-break: break-all;
+}
+
+.db-empty {
+    text-align: center;
+    padding: 40px 24px;
+    color: var(--db-text-muted);
+    font-size: 0.95rem;
+}
+
+/* Адаптивность */
+@media (max-width: 640px) {
+    body.db-test-page {
+        padding: 20px 14px 36px;
+    }
+
+    .db-test-header {
+        flex-direction: column;
+    }
+
+    .db-section__body {
+        padding: 16px;
+    }
+
+    .db-table th,
+    .db-table td {
+        padding: 10px 12px;
+        font-size: 0.82rem;
+    }
+
+    .db-conn-info__item {
+        border-right: none;
+    }
+}

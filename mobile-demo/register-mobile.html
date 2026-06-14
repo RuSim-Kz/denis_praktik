@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мобильная версия - Регистрация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="mobile-demo-body">
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span>9:41</span>
+            <span>
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </span>
+        </div>
+        <div class="app-header">
+            <h1><i class="fas fa-graduation-cap"></i> Корочки.есть</h1>
+            <p>Регистрация нового пользователя</p>
+        </div>
+        <div class="app-content">
+            <div class="form-card">
+                <h2>Создание аккаунта</h2>
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Логин должен содержать не менее 6 символов
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label for="login">Логин</label>
+                        <input type="text" class="form-control" id="login" placeholder="ivan123" value="ivan">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" class="form-control" id="password" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Подтверждение пароля</label>
+                        <input type="password" class="form-control" id="confirm_password" placeholder="********">
+                    </div>
+                    <div class="form-group">
+                        <label for="full_name">ФИО</label>
+                        <input type="text" class="form-control" id="full_name" value="Иванов Иван">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" class="form-control" id="phone" value="8(999)123-45-67">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" class="form-control" id="email" value="ivan@mail.ru">
+                    </div>
+                    <button type="button" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Зарегистрироваться
+                    </button>
+                    <p class="form-footer-link">
+                        Уже есть аккаунт? <a href="#">Войти</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <a href="#" class="nav-item"><i class="fas fa-home"></i>Главная</a>
+            <a href="#" class="nav-item active"><i class="fas fa-user-plus"></i>Регистрация</a>
+            <a href="#" class="nav-item"><i class="fas fa-sign-in-alt"></i>Вход</a>
+        </div>
+    </div>
+</body>
+</html>
